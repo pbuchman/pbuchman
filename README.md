@@ -1,63 +1,39 @@
 # Piotr Buchman
 
-Backend and platform engineer with 14+ years building distributed systems, APIs, and business-critical backend software.
+**Backend & platform engineer · AI systems · Practical automation**
 
-Strongest in Java/Spring, event-driven systems, SQL/PostgreSQL, and turning ambiguous requirements into production systems that stay understandable under load. Recent public work focuses on AI-native tooling, multi-model orchestration, developer workflow automation, and practical software that solves real operational problems.
+I build systems that turn intent into working software: agents that deliver code, knowledge tools that cite their sources, and automation that connects software to hardware.
 
-## Selected Public Work
+[LinkedIn](https://www.linkedin.com/in/piotrbuchman/) · [Email](mailto:kontakt@pbuchman.com) · [Claude Certified Architect – Foundations](https://verify.skilljar.com/c/trqoiwubm28i)
 
-### [IntexuraOS](https://github.com/pbuchman/intexuraos)
+## Selected work
 
-A WhatsApp voice note becomes a tested pull request. Gemini classifies it, the matching agent picks it up, a code worker ships the change, an independent audit reviews the session transcript, and a human only sees the PR.
+### [IntexuraOS](https://github.com/pbuchman/intexuraos): from message to pull request
 
-Worker containers ship both Claude Code and OpenAI Codex CLIs in the same image, picking the runtime per task and dialing reasoning effort up when the task warrants it.
+A personal agentic operating system connecting WhatsApp, a web dashboard, and GitHub to specialist agents. Code tasks move through planning, isolated local execution, tests, and independent verification; multi-model research preserves attribution and disagreements.
 
-Every coding-agent PR ships with a compliance report from an independent provider auditing the full session transcript before any human reviews the diff.
+*TypeScript · Node.js · GCP · Terraform · Docker*
 
-Review findings get encoded as 50+ Claude Code hooks and 40+ CI verification scripts, so the same lesson never has to be reviewed twice.
+### [Fishing Assistant](https://github.com/pbuchman/fishing-assistant): answers grounded in a controlled knowledge base
 
-### [claude-proxy](https://github.com/pbuchman/claude-proxy)
-Smart routing proxy for Claude Code that preserves premium reasoning capacity and controls cost by delegating execution-heavy work to other models when it is safe to do so.
+A reference application with streaming answers, source citations, knowledge administration, and usage tracking. Vector and lexical retrieval filter evidence by user access before it reaches the model. Includes screenshots and a reproducible demo walkthrough.
 
-### [MotorScope](https://github.com/pbuchman/motorscope)
-Chrome extension plus backend for extracting, tracking, and analyzing car listing data over time. A practical product with browser automation, AI-assisted extraction, and cloud deployment.
+*React · Fastify · Firestore · Auth0*
 
-### [GitHub YOLO Review](https://github.com/pbuchman/github-yolo-review-extension)
-Chrome extension that adds the one filter GitHub was too afraid to ship: hide the tests. One click and the diff shrinks 32-34%*. Built entirely by a frontier LLM. Methodology: vibes.
+### [SentryBox](https://github.com/pbuchman/sentrybox): error tracking under your control
 
-### [Holy Carp! Logs](https://github.com/pbuchman/holy-carp-logs)
-Small but useful browser extension that turns Rancher's unreadable JSON logs into a filterable log viewer people can actually use.
+A self-hosted error tracker with payload redaction, issue grouping, bounded retention, and durable webhook delivery. Supports a deliberately limited Sentry event flow, with a private investigation interface.
 
-## Certification
+*TypeScript · SQLite*
 
-- [Anthropic Claude Certified Architect](https://verify.skilljar.com/c/trqoiwubm28i)
+### [Dudu Home](https://github.com/pbuchman/dudu-home): Android automation beyond the screen
 
-## Professional Context
+A DUDU7 app connecting Bluetooth gate calls, Roborock routines, and motion-triggered Yanosik startup. Built around explicit state transitions and hardware evidence. Source is public; further hardware validation remains in progress.
 
-Most of the production-scale work behind my profile comes from backend and platform roles across startups, scale-ups, and enterprise teams:
+*Java · Android*
 
-- built a 61-component AI platform with 400K+ lines of TypeScript, cross-LLM verification, and 100% branch coverage
-- owned billing-critical backend systems on workloads around 100M events per day, including usage aggregation across 100 processing nodes
-- currently build secure external APIs in a 35+ microservice platform, including OAuth2 security, contract-first design, and resilient integrations
-- handled a zero-downtime migration of 10M+ records and built an event-driven workflow engine that became a platform foundation for third-party vendors
-- worked on backend systems for remote monitoring and incident handling across 100,000+ vehicles and motorbikes
-- moved into technical team leadership, led a 7-10 person team, and technically screened 50+ candidates during a major hiring phase
-- built a Salesforce-integrated renewal workflow that saved work equivalent to 2 full-time roles
+## More tools
 
-## Technologies I Reach For
-
-Java, Spring Boot, Spring WebFlux, TypeScript, Node.js, Python, PostgreSQL, MySQL, Redis, Kafka, Docker, Kubernetes, Terraform, AWS, GCP, Azure.
-
-## How I Like To Build
-
-- clear contracts and explicit failure handling
-- CI/CD, observability, and production ownership
-- pragmatic architecture over theory-first debates
-- AI as leverage, not as a replacement for engineering judgment
-
-## Contact
-
-- Email: [kontakt@pbuchman.com](mailto:kontakt@pbuchman.com)
-- LinkedIn: [linkedin.com/in/piotrbuchman](https://www.linkedin.com/in/piotrbuchman/)
-
-Less noise, more signal.
+- [MotorScope](https://github.com/pbuchman/motorscope): AI-assisted car listing extraction and price tracking.
+- [claude-proxy](https://github.com/pbuchman/claude-proxy): model routing between Anthropic and Z.ai, with usage visibility.
+- [Holy Carp! Logs](https://github.com/pbuchman/holy-carp-logs): readable, searchable Rancher logs in Chrome and Edge.
