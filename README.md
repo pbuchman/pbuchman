@@ -36,4 +36,4 @@ Three dates for one school activity should give me one choice. I can pick a date
 
 **[URL Shortener](https://github.com/pbuchman/url-shortener)** · When I revoke a link, its [name stays reserved](https://github.com/pbuchman/url-shortener/blob/2bf08c80071dd2356ce7df96144e6d23763d2cc7/tests/links.test.ts#L68-L76) so a printed QR code can’t be reassigned to a new destination.
 
-[Claude Certified Architect – Foundations](https://verify.skilljar.com/c/trqoiwubm28i) · June 2 to December 2, 2026
+[Claude Certified Architect – Foundations](https://verify.skilljar.com/c/trqoiwubm28i) · [Valid through June 2, 2027](https://anthropic-partners.skilljar.com/page/faq-certifications#faq-retakes)
