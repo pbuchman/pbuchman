@@ -1,39 +1,41 @@
 # Piotr Buchman
 
-I’m a software engineer in Kraków. I build tools I use myself. IntexuraOS lets me start a code change from WhatsApp. Librus Calendar helps me figure out what the school wants me to put on my calendar.
+I’m a software engineer in Kraków. I build tools I use myself. One lets me start a code change from WhatsApp. Another calls my gate from the car.
 
 [pbuchman.com](https://pbuchman.com/) · [LinkedIn](https://www.linkedin.com/in/piotrbuchman/) · [Email](mailto:kontakt@pbuchman.com)
 
 ## [SentryBox](https://github.com/pbuchman/sentrybox)
 
-Two services report the same `TypeError`. Which one broke, in which release, and where should I start reading the code?
+In the demo, [two services report the same TypeError](https://github.com/pbuchman/sentrybox#investigate-a-failing-webhook). One stack trace points to `processRequest`, the other to `settleInvoice`. Now I know where to start.
 
-SentryBox separates errors by service and stores redacted diagnostics in SQLite. It records the issue and queues its webhook in one transaction. If the queue write fails, both roll back. If the receiver is down, the issue is already there to investigate.
-
-[Follow a sample failure](https://github.com/pbuchman/sentrybox#investigate-a-failing-webhook) · [Read the rollback test](https://github.com/pbuchman/sentrybox/blob/e75ae639f77a464798919b2ac34f5de7a87c463f/apps/server/src/storage/issue-repository.test.ts#L267-L289)
+I can still read both traces if the notification endpoint is down. SentryBox takes reports from Sentry SDKs and saves each issue and its pending webhook in one SQLite transaction.
 
 ## [IntexuraOS](https://github.com/pbuchman/intexuraos)
 
-I decide what counts as done before the agent starts coding. A local worker runs the task in an isolated container. A separate verifier checks the structured response and flags a missing pull request link when one is required. I still review the diff and the CI results.
+If I ask an agent on WhatsApp to open a pull request, I expect a link to it. “Done” doesn’t help me much.
 
-[See the completion checks](https://github.com/pbuchman/intexuraos/blob/7fde14b2eedebb1a7af066a6d6bcc58b042b1aba/workers/orchestrator/src/services/completion-verifier.ts#L51-L105) · [Inspect a pull request](https://github.com/pbuchman/intexuraos/pull/2558/files)
+The agent runs in a container on a local worker. A [completion check](https://github.com/pbuchman/intexuraos/blob/7fde14b2eedebb1a7af066a6d6bcc58b042b1aba/docs/services/orchestrator/features.md#verify-every-result-with-deterministic-contracts) flags a missing PR link. If the task is retried, the agent gets the reason. I review the diff and the CI results.
 
 ## [Multi Device Context](https://github.com/pbuchman/multi-device-context)
 
-I record a thought on my phone, even without a signal. I can play it back immediately. A local queue keeps the same message ID across retries. After sync, I can hand the conversation to an agent via the CLI and get the answer in the same chat.
-
-[See the CLI handoff](https://github.com/pbuchman/multi-device-context#agent-handoff) · [Read the offline queue test](https://github.com/pbuchman/multi-device-context/blob/31898693a73922956b4ca03fca885c09ca0a7316/apps/web/src/outbox.test.ts#L122-L141)
+I record a thought on my phone and pick it up on my laptop. If I’m offline, I can play it back while it waits to upload. Once it syncs, I can [hand the conversation to an agent](https://github.com/pbuchman/multi-device-context#agent-handoff) from the command line and get the answer in the same chat.
 
 ## [Librus Calendar](https://github.com/pbuchman/librus-calendar)
 
-Three dates for one school activity should give me one choice. I can pick a date or decline the whole offer. If Google Calendar saves the event but the reply never arrives, the app records the uncertain outcome in SQLite. Even after a restart, it checks the calendar instead of repeating the write.
+A school message lists three dates for one activity. I [pick one](https://github.com/pbuchman/librus-calendar/blob/19c3ff25fb1947cdd3e78041d9f281556674686f/docs/demo.md#try-one-offer-with-alternative-dates) to add to Google Calendar.
 
-[Try the offline demo](https://github.com/pbuchman/librus-calendar/blob/19c3ff25fb1947cdd3e78041d9f281556674686f/docs/demo.md) · [Read the timeout test](https://github.com/pbuchman/librus-calendar/blob/19c3ff25fb1947cdd3e78041d9f281556674686f/tests/test_direct_worker.py#L237-L251)
+What if Google saves my choice but the response never arrives? Even after a restart, Librus Calendar looks for the event instead of sending the same request again.
 
 ---
 
-**[OpenUsage](https://github.com/robinebers/openusage/pull/135)** · I added Z.ai usage tracking and simplified API key setup after [feedback from the maintainer](https://github.com/robinebers/openusage/pull/135#issuecomment-3879526295).
+## [Dudu Home](https://github.com/pbuchman/dudu-home)
 
-**[URL Shortener](https://github.com/pbuchman/url-shortener)** · When I revoke a link, its [name stays reserved](https://github.com/pbuchman/url-shortener/blob/2bf08c80071dd2356ce7df96144e6d23763d2cc7/tests/links.test.ts#L68-L76) so a printed QR code can’t be reassigned to a new destination.
+My gate opens with a phone call. I built an Android app for the DUDU7 head unit in my car. It places the call through my phone over Bluetooth. The call gets priority. [Spotify can wait](https://github.com/pbuchman/dudu-home/blob/dcd8b0660dc48702a4031cdb3d22b9fbe8f44e15/app/src/androidTest/java/com/pbuchman/duduhome/GatePriorityChecks.java#L11-L55).
+
+---
+
+**[OpenUsage](https://github.com/robinebers/openusage)** · I added Z.ai usage tracking. In [the review](https://github.com/robinebers/openusage/pull/135#issuecomment-3879526295), I explained why setting an API key shouldn’t require installing another tool.
+
+**[URL Shortener](https://github.com/pbuchman/url-shortener)** · When I revoke a link, [its name stays reserved](https://github.com/pbuchman/url-shortener/blob/2bf08c80071dd2356ce7df96144e6d23763d2cc7/tests/links.test.ts#L68-L76). Nobody can reuse it to redirect a printed QR code.
 
 [Claude Certified Architect – Foundations](https://verify.skilljar.com/c/trqoiwubm28i) · [Valid through June 2, 2027](https://anthropic-partners.skilljar.com/page/faq-certifications#faq-retakes)
