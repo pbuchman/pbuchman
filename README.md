@@ -6,7 +6,7 @@ I’m a software engineer in Kraków. I build tools I use myself. One lets me st
 
 ## [SentryBox](https://github.com/pbuchman/sentrybox)
 
-In the demo, [two services report the same TypeError](https://github.com/pbuchman/sentrybox#investigate-a-failing-webhook). One stack trace points to `processRequest`, the other to `settleInvoice`. Now I know where to start.
+In the demo, [two services report the same TypeError](https://github.com/pbuchman/sentrybox#investigate-a-failing-webhook). The traces point to `processRequest` and `settleInvoice`. The console builds a LogQL query from the request ID of the selected event.
 
 I can still read both traces if the notification endpoint is down. SentryBox takes reports from Sentry SDKs and saves each issue and its pending webhook in one SQLite transaction.
 
